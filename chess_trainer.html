@@ -57,7 +57,8 @@ const LEVELS = {
   beginner:     { label:'Beginner',     sub:'< 1000',    desc:'a beginner (under 1000 Elo). Play simple, natural moves; make occasional blunders; avoid sharp or complex tactical lines.' },
   intermediate: { label:'Intermediate', sub:'1000–1400', desc:'an intermediate player (1000–1400 Elo). Play solid fundamentals with basic tactical awareness; avoid obvious blunders.' },
   club:         { label:'Club Player',  sub:'1400–1800', desc:'a strong club player (1400–1800 Elo). Demonstrate good positional understanding, punish opponent mistakes, use sound opening principles.' },
-  advanced:     { label:'Advanced',     sub:'1800+',     desc:'an advanced player (1800+ Elo). Play sharply and principally; exploit weaknesses; use precise opening theory.' },
+  advanced:     { label:'Advanced',     sub:'1800–2200', desc:'an advanced player (1800–2200 Elo). Play sharply and principally; exploit weaknesses; use precise opening theory.' },
+  grandmaster:  { label:'Grandmaster',  sub:'2500+',     desc:'a Grandmaster (2500+ Elo). Play with deep calculation, concrete preparation, and uncompromising precision in every phase of the game.' },
 };
 
 const DECO = ['♔','♕','♖','♗','♘','♙','♚','♛','♜','♝','♞','♟'];
@@ -430,7 +431,7 @@ function Setup({ onStart, onHistory, onLeaderboard, defaultName }) {
           <label style={S.serif(15)}>Opponent Skill Level</label>
           <div style={S.levelGrid} className="level-grid">
             {Object.entries(LEVELS).map(([k,v]) => (
-              <button key={k} onClick={()=>setLevel(k)} style={S.levelBtn(level===k)}>
+              <button key={k} onClick={()=>setLevel(k)} style={S.levelBtn(level===k)} title={v.desc}>
                 <span style={S.serif(14,600, level===k ? '#d4af37' : '#8a8070')}>{v.label}</span>
                 <span style={{...S.mono(11, level===k ? '#d4af37' : '#484030'), opacity:0.8, marginTop:2}}>{v.sub}</span>
               </button>
