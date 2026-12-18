@@ -40,7 +40,6 @@
     ::-webkit-scrollbar-track { background:#0c0c0c; }
     ::-webkit-scrollbar-thumb { background:#2a2a2a; border-radius:3px; }
     @media(max-width:580px) {
-      .level-grid { grid-template-columns:1fr 1fr !important; }
       .color-row  { flex-direction:column !important; }
       .input-row  { flex-direction:column !important; }
     }
@@ -113,12 +112,12 @@ const S = {
 
   formGroup: { display:'flex', flexDirection:'column', gap:10 },
 
-  levelGrid: { display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:10 },
+  levelGrid: { display:'flex', flexDirection:'column', gap:8 },
   levelBtn: (active) => ({
     background: active ? '#1a1400' : '#0e0e0e',
     border: `1px solid ${active ? '#d4af37' : '#222'}`,
-    borderRadius:9, padding:'13px 15px', cursor:'pointer', textAlign:'left', transition:'all 0.15s',
-    display:'flex', flexDirection:'column', gap:4,
+    borderRadius:9, padding:'12px 16px', cursor:'pointer', textAlign:'left', transition:'all 0.15s',
+    display:'flex', flexDirection:'row', justifyContent:'space-between', alignItems:'center', gap:12,
   }),
 
   colorRow: { display:'flex', gap:12 },
@@ -433,7 +432,7 @@ function Setup({ onStart, onHistory, onLeaderboard, defaultName }) {
             {Object.entries(LEVELS).map(([k,v]) => (
               <button key={k} onClick={()=>setLevel(k)} style={S.levelBtn(level===k)} title={v.desc}>
                 <span style={S.serif(14,600, level===k ? '#d4af37' : '#8a8070')}>{v.label}</span>
-                <span style={{...S.mono(11, level===k ? '#d4af37' : '#484030'), opacity:0.8, marginTop:2}}>{v.sub}</span>
+                <span style={{...S.mono(11, level===k ? '#d4af37' : '#484030'), opacity:0.8}}>{v.sub}</span>
               </button>
             ))}
           </div>
