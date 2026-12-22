@@ -40,7 +40,6 @@
     ::-webkit-scrollbar-track { background:#0c0c0c; }
     ::-webkit-scrollbar-thumb { background:#2a2a2a; border-radius:3px; }
     @media(max-width:580px) {
-      .color-row  { flex-direction:column !important; }
       .input-row  { flex-direction:column !important; }
     }
   </style>
@@ -442,9 +441,9 @@ function Setup({ onStart, onHistory, onLeaderboard, defaultName }) {
         <div style={S.formGroup}>
           <label style={S.serif(15)}>Play As</label>
           <div style={S.colorRow} className="color-row">
-            {[['white','♔','White'],['black','♚','Black']].map(([val,piece,name])=>(
+            {[['white','♔','White'],['black','♚','Black'],['random','⚄','Random']].map(([val,piece,name])=>(
               <button key={val} onClick={()=>setColor(val)} style={S.colorBtn(color===val, val==='white')}>
-                <span style={{fontSize:30, color: color===val ? '#d4af37' : (val==='white' ? '#e0d8c8' : '#6a6050')}}>{piece}</span>
+                <span style={{fontSize:30, lineHeight:'40px', color:color===val ? '#d4af37' : (val==='white' ? '#e0d8c8' : '#6a6050')}}>{piece}</span>
                 <span style={S.serif(13,600, color===val ? '#d4af37' : '#6a6050')}>{name}</span>
               </button>
             ))}
@@ -474,7 +473,7 @@ function Setup({ onStart, onHistory, onLeaderboard, defaultName }) {
           </div>
         </div>
 
-        <button onClick={()=>onStart({level,color,moveCount,playerName})} style={S.goldBtn()}>
+        <button onClick={()=>onStart({level, color: color==='random' ? (Math.random()<0.5 ? 'white' : 'black') : color, randomColor: color==='random', moveCount, playerName})} style={S.goldBtn()}>
           ♟ &nbsp;Start Game
         </button>
 
@@ -559,7 +558,7 @@ function Game({ moves, settings, onMove, error, onRestart, onChallenge, challeng
         <h2 style={S.serif(22)}>Opening Game</h2>
         <div style={{display:'flex', gap:8, flexWrap:'wrap', alignItems:'center'}}>
           <span style={S.badge}>{LEVELS[settings.level].label}</span>
-          <span style={S.badge}>{settings.color === 'white' ? '♔ White' : '♚ Black'}</span>
+          <span style={S.badge}>{settings.randomColor && '⚄ Random: '}{settings.color === 'white' ? '♔ White' : '♚ Black'}</span>
           <span style={S.badge}>Move {Math.min(userMovesMade+1, settings.moveCount)} of {settings.moveCount}</span>
           <button onClick={onRestart} style={S.restartBtn} title="Abandon this game and return to setup">↺ Restart</button>
         </div>
@@ -964,7 +963,7 @@ function App() {
     chessRef.current = new Chess();   // fresh board for every new game
 
     if (cfg.color === 'black') {
-      setLoadMsg("White is making the first move…");
+      setLoadMsg(cfg.randomColor ? "You drew Black. White is making the first move…" : "White is making the first move…");
       setPhase('loading');
       try {
         const mv = await opponentMove([], 'White', cfg.level);
